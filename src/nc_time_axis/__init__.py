@@ -143,21 +143,25 @@ _TIME_FORMATS = (
     "%Y%m%dT%H%M%S",
     "%Y%m%dT%H%M%S.%f",
 )
-# see https://github.com/Unidata/cftime/issues/422
-_CALENDARS = [
-    "standard",
-    "gregorian",
-    "proleptic_gregorian",
-    "noleap",
-    "julian",
-    "all_leap",
-    "365_day",
-    "366_day",
-    "360_day",
-]
 
-if Version(cftime.__version__) >= Version("1.6.6"):
-    _CALENDARS.append("tai")
+# TODO: fix version once cftime is out
+if Version(cftime.__version__) > Version("1.6.6.1"):
+    _CALENDARS = cftime.CALENDARS
+else:
+    _CALENDARS = [
+        "standard",
+        "gregorian",
+        "proleptic_gregorian",
+        "noleap",
+        "julian",
+        "all_leap",
+        "365_day",
+        "366_day",
+        "360_day",
+    ]
+
+    if Version(cftime.__version__) >= Version("1.6.6"):
+        _CALENDARS.append("tai")
 
 
 def _parse_date_string(value, calendar):
@@ -266,7 +270,7 @@ class AutoCFTimeFormatter(mticker.Formatter):
         #: of the scaling information.
         self.locator = locator
         self.calendar = calendar
-        if time_units is not None:
+        if m is not None:
             warnings.warn(
                 "The time_units argument will be removed in nc_time_axis version 1.5",
                 DeprecationWarning,
