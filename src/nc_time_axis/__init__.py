@@ -144,8 +144,7 @@ _TIME_FORMATS = (
     "%Y%m%dT%H%M%S.%f",
 )
 
-# TODO: fix version once cftime is out
-if Version(cftime.__version__) > Version("1.6.6.1"):
+if Version(cftime.__version__) >= Version("1.6.7"):
     _CALENDARS = cftime.CALENDARS
 else:
     _CALENDARS = [
